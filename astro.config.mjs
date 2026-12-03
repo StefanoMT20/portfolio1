@@ -5,5 +5,5 @@ import { defineConfig } from 'astro/config';
 // Si el repositorio se llama <usuario>.github.io, borra la línea "base".
 export default defineConfig({
   site: 'https://stefanomt20.github.io',
-  base: '/portafolio',
+  base: '/portfolio1',
 });
