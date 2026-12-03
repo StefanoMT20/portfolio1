@@ -1,0 +1,241 @@
+---
+import Base from '../layouts/Base.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const wa = 'https://wa.me/51946552814';
+
+const projects = [
+  {
+    title: 'Sistema de órdenes de trabajo y logística',
+    client: 'Empresa de facility services · En producción',
+    need: 'Coordinar cientos de servicios al mes entre programación, ejecución en campo, cierre documentario y liquidación.',
+    solution: 'Sistema que cubre el ciclo completo: orden de servicio → orden de trabajo → programación → ejecución → cierre documentario → liquidación.',
+    modules: [
+      'Cronograma y calendario de OT',
+      'Kardex de productos y control de consumos',
+      'EPPs y uniformes: kardex y entregas',
+      'Equipos e incidencias',
+      'Panel de indicadores: cumplimiento, OT atrasadas, cierre documentario, anulaciones',
+    ],
+    // TODO: stack del sistema de órdenes de trabajo (preguntar a Piero)
+    img: 'img/ordenes-trabajo.webp',
+    alt: 'Panel de órdenes de trabajo con indicadores de cumplimiento',
+  },
+  {
+    title: 'Intranet documental y migración de datos',
+    client: 'Grupo empresarial · En producción',
+    need: 'Centralizar la documentación de clientes y conservar el historial de sistemas anteriores.',
+    solution: 'Intranet con carpetas por cliente, búsqueda y control de acceso, más la migración del historial previo validada con pruebas en seco antes de ejecutarla.',
+    modules: [
+      'Carpetas por cliente y búsqueda',
+      'Carga de archivos',
+      'Usuarios, roles y maestros',
+      'Incidencias',
+      'Data antigua migrada de sistemas anteriores',
+    ],
+    img: 'img/intranet.webp',
+    alt: 'Intranet documental con carpetas por cliente',
+  },
+  {
+    title: 'Control de asistencia',
+    client: 'LimpieSAC · ~400 trabajadores',
+    need: 'Registrar y supervisar la asistencia de personal distribuido en múltiples clientes y zonas.',
+    solution: 'Marcación por QR y por WhatsApp con panel en tiempo real por cliente, zona y supervisor.',
+    modules: [
+      'Marcación por QR y WhatsApp',
+      'Panel en tiempo real',
+      'Carga masiva de personal desde Excel',
+      'Reportes automáticos',
+    ],
+    stack: 'Django · Celery · Redis · WebSockets · PostgreSQL · n8n · Dokploy',
+  },
+];
+// TODO: resultado real de cada sistema (horas ahorradas, errores evitados, etc.)
+// TODO: apps móviles (supervisión de instalaciones, catálogo multiplataforma): confirmar estado antes de publicarlas
+
+const services = [
+  ['Operaciones y logística', 'Órdenes de trabajo, programación, inventario, consumos y equipos.'],
+  ['Gestión de personal', 'Asistencia, supervisión en campo, EPPs y uniformes.'],
+  ['Gestión documental', 'Intranets, archivo por cliente, documentos en PDF y migración de datos.'],
+  ['Aplicaciones móviles', 'Apps para personal en campo: checklists, fotos, GPS, firma y modo sin conexión.'],
+];
+
+const steps = [
+  ['Diagnóstico', 'Reviso cómo funciona hoy el proceso y dónde se pierde tiempo o información.'],
+  ['Propuesta', 'Alcance, etapas y plazos definidos por escrito.'],
+  ['Desarrollo por etapas', 'Entregas revisables para validar avances antes de seguir.'],
+  ['Puesta en producción', 'Despliegue, capacitación del equipo y soporte.'],
+];
+
+// TODO: si hay frases de clientes (LimpieSAC, empresa de OT), van antes que estas
+const quotes = [
+  ['Destaco la autonomía con la que enfrenta cualquier desafío y su fluidez para comunicarse con clientes de habla inglesa.', 'Juan Pablo Castiblanco', 'Globant', true],
+  ['Su dedicación a la calidad y su atención al detalle lo convierten en una de las mejores opciones en su campo.', 'Carlos Gauto', 'Mercado Libre', true],
+  ['Gracias a sus habilidades interpersonales ha construido excelentes relaciones con todos con quienes ha trabajado.', 'Jason Chan', '', true],
+  ['Excelente persona, excelente profesional. Demuestra siempre un compromiso más allá del deber.', 'Eduardo Colchado', 'Interbank', false],
+];
+---
+<Base
+  title="Piero Meza · Sistemas de gestión para empresas de servicios"
+  description="Digitalizo órdenes de trabajo, logística, control de personal y documentación, desde el análisis del proceso hasta la puesta en producción."
+>
+  <header class="nav">
+    <div class="wrap nav-in">
+      <a href="#" class="brand">Piero Meza</a>
+      <nav>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#proceso">Cómo trabajo</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <h1>Sistemas de gestión para empresas de servicios</h1>
+        <p class="lead">Digitalizo órdenes de trabajo, logística, control de personal y documentación, desde el análisis del proceso hasta la puesta en producción.</p>
+        <div class="actions">
+          <a class="btn primary" href="#proyectos">Ver proyectos</a>
+          <a class="btn" href={wa} target="_blank" rel="noopener">Escribir por WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="band">
+      <div class="wrap band-in">
+        <span>Más de 6 años en desarrollo y calidad de software</span>
+        <span class="logos">Globant · Qubika · Tranzact · Baufest</span>
+      </div>
+    </div>
+
+    <section id="proyectos" class="wrap section">
+      <h2>Proyectos</h2>
+      {projects.map((p) => (
+        <article class="case">
+          <div class="case-text">
+            <p class="tag">{p.client}</p>
+            <h3>{p.title}</h3>
+            <dl>
+              <dt>Necesidad</dt><dd>{p.need}</dd>
+              <dt>Solución</dt><dd>{p.solution}</dd>
+            </dl>
+            <ul>{p.modules.map((m) => <li>{m}</li>)}</ul>
+            {p.stack && <p class="stack">{p.stack}</p>}
+          </div>
+          {p.img && (
+            <figure class="browser">
+              <div class="bar"><i></i><i></i><i></i></div>
+              <img src={base + p.img} alt={p.alt} loading="lazy" />
+            </figure>
+          )}
+        </article>
+      ))}
+      <p class="minor">También: cotizaciones y certificados de saneamiento generados en PDF, y sitios web corporativos e inmobiliarios.</p>
+    </section>
+
+    <section id="servicios" class="soft">
+      <div class="wrap section">
+        <h2>Servicios</h2>
+        <div class="grid">
+          {services.map(([t, d]) => (
+            <div class="card"><h3>{t}</h3><p>{d}</p></div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="proceso" class="wrap section">
+      <h2>Cómo trabajo</h2>
+      <ol class="grid steps">
+        {steps.map(([t, d]) => (
+          <li class="card"><h3>{t}</h3><p>{d}</p></li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="soft">
+      <div class="wrap section">
+        <h2>Recomendaciones</h2>
+        <div class="grid two">
+          {quotes.map(([q, n, c, tr]) => (
+            <blockquote class="card">
+              <p>“{q}”</p>
+              <footer>{n}{c && ` · ${c}`}{tr && <span class="note"> · traducida de LinkedIn</span>}</footer>
+            </blockquote>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto" class="wrap section contact">
+      <h2>Contacto</h2>
+      <p>Cuénteme su proceso y vemos cómo digitalizarlo.</p>
+      <ul>
+        <li><a href={wa} target="_blank" rel="noopener">WhatsApp +51 946 552 814</a></li>
+        <li><a href="mailto:psmtdev@gmail.com">psmtdev@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/piero-meza" target="_blank" rel="noopener">linkedin.com/in/piero-meza</a></li>
+        <li>Lima, Perú</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="foot"><div class="wrap">© {new Date().getFullYear()} Piero Meza</div></footer>
+</Base>
+
+<style>
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  .section { padding: 64px 20px; }
+  .soft { background: var(--soft); }
+  h2 { font-size: 1.6rem; margin-bottom: 28px; }
+  h3 { font-size: 1.1rem; }
+
+  .nav { position: sticky; top: 0; background: #fff; border-bottom: 1px solid var(--line); z-index: 10; }
+  .nav-in { display: flex; justify-content: space-between; align-items: center; height: 60px; }
+  .brand { font-weight: 700; text-decoration: none; }
+  .nav nav a { margin-left: 22px; text-decoration: none; color: var(--muted); font-size: .95rem; }
+  .nav nav a:hover { color: var(--blue); }
+
+  .hero { padding: 88px 0 72px; }
+  .hero h1 { font-size: clamp(1.9rem, 4.5vw, 2.8rem); max-width: 720px; }
+  .lead { color: var(--muted); font-size: 1.15rem; max-width: 640px; margin-top: 18px; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
+  .btn { padding: 12px 20px; border-radius: 4px; border: 1px solid var(--blue); color: var(--blue); text-decoration: none; font-weight: 600; }
+  .btn.primary { background: var(--blue); color: #fff; }
+
+  .band { background: var(--ink); color: #fff; }
+  .band-in { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding-top: 18px; padding-bottom: 18px; font-size: .95rem; }
+  .logos { color: var(--steel); font-weight: 600; }
+
+  .case { display: grid; grid-template-columns: 1fr 1.2fr; gap: 36px; align-items: start; padding: 36px 0; border-top: 1px solid var(--line); }
+  .tag { color: var(--blue); font-size: .85rem; font-weight: 600; margin-bottom: 6px; }
+  dl { margin: 16px 0; }
+  dt { font-weight: 600; font-size: .9rem; }
+  dd { margin: 0 0 10px; color: var(--muted); }
+  ul { padding-left: 18px; margin: 0; color: var(--muted); }
+  .stack { margin-top: 14px; font-size: .85rem; color: var(--blue); }
+  .minor { color: var(--muted); border-top: 1px solid var(--line); padding-top: 24px; }
+
+  .browser { margin: 0; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; box-shadow: 0 6px 20px rgba(19, 35, 59, .08); }
+  .bar { background: #e6eaf0; padding: 8px 10px; display: flex; gap: 6px; }
+  .bar i { width: 10px; height: 10px; border-radius: 50%; background: #c3ccd8; }
+
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; padding: 0; margin: 0; list-style: none; }
+  .grid.two { grid-template-columns: repeat(2, 1fr); }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 4px; padding: 22px; margin: 0; }
+  .card p { color: var(--muted); margin-top: 8px; font-size: .95rem; }
+  .steps { counter-reset: s; }
+  .steps li::before { counter-increment: s; content: "0" counter(s); display: block; color: var(--steel); font-weight: 700; margin-bottom: 8px; }
+  blockquote footer { margin-top: 14px; font-weight: 600; font-size: .9rem; }
+  .note { font-weight: 400; color: var(--muted); font-size: .8rem; }
+
+  .contact ul { list-style: none; padding: 0; margin-top: 18px; line-height: 2; }
+  .contact a { color: var(--blue); font-weight: 600; }
+  .foot { border-top: 1px solid var(--line); padding: 24px 0; color: var(--muted); font-size: .85rem; }
+
+  @media (max-width: 860px) {
+    .case, .grid, .grid.two { grid-template-columns: 1fr; }
+    .nav nav { display: none; }
+  }
+</style>
